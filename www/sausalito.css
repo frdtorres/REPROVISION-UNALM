@@ -1,0 +1,409 @@
+/* ============================================================
+   Establo Sausalito – v3.1  Professional UI
+   Paleta: Navy #1B4F8A · Verde #16A34A · Ámbar #D97706 · Rojo #DC2626
+   Grid: 8 px · Radio: 8 px · Sombra suave
+   ============================================================ */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --navy:          #1F3A5F;
+  --navy-dark:     #162A44;
+  --navy-light:    #e8eef5;
+  --blue:          #3B6EA8;
+  --blue-light:    #d4e2f0;
+  --green:         #2F6B4F;
+  --green-light:   #d4e8dd;
+  --green-mid:     #a8cfbb;
+  --amber:         #A66A2C;
+  --amber-light:   #f2e0cc;
+  --amber-mid:     #e0c09a;
+  --red:           #A84444;
+  --red-light:     #f2d4d4;
+  --red-mid:       #e0a8a8;
+  --gray:          #64748B;
+  --gray-light:    #F8FAFC;
+  --gray-mid:      #F1F5F9;
+  --border:        #E2E8F0;
+  --text:          #1E293B;
+  --text-muted:    #64748B;
+  --shadow-xs:     0 1px 2px rgba(0,0,0,.06);
+  --shadow-sm:     0 2px 6px rgba(27,79,138,.08);
+  --shadow-md:     0 4px 14px rgba(27,79,138,.13);
+  --shadow-lg:     0 8px 28px rgba(27,79,138,.18);
+  --r-sm:          .35rem;
+  --r:             .65rem;
+  --r-lg:          1rem;
+}
+
+/* ── Reset & base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--gray-light);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  border-bottom: 3px solid var(--navy) !important;
+  box-shadow: var(--shadow-md) !important;
+  padding: 6px 20px !important;
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .04em;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navbar-nav .nav-link {
+  font-size: .82rem;
+  font-weight: 500;
+  padding: 6px 16px !important;
+  border-radius: var(--r-sm);
+  transition: background .15s ease;
+}
+.navbar-nav .nav-link:hover  { background: rgba(255,255,255,.13); }
+.navbar-nav .nav-link.active { background: rgba(255,255,255,.2) !important; font-weight: 600; }
+
+/* ── Espacio global de página ───────────────────────────────── */
+.tab-content,
+.bslib-page-fill > .tab-content { padding: 18px !important; }
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--r) !important;
+  background: #fff;
+  transition: box-shadow .18s ease;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+.card-header {
+  background: #fff !important;
+  border-bottom: 2px solid var(--border) !important;
+  font-weight: 600;
+  font-size: .86rem;
+  padding: .6rem 1rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+}
+.card-footer {
+  background: var(--gray-mid) !important;
+  border-top: 1px solid var(--border) !important;
+  font-size: .71rem;
+  color: var(--text-muted);
+  padding: .45rem 1rem;
+  line-height: 1.45;
+}
+
+/* Bordes de acento lateral */
+.card-navy  { border-left: 4px solid var(--navy)  !important; }
+.card-green { border-left: 4px solid var(--green) !important; }
+.card-amber { border-left: 4px solid var(--amber) !important; }
+.card-red   { border-left: 4px solid var(--red)   !important; }
+
+/* ── Value Boxes ─────────────────────────────────────────────── */
+.bslib-value-box {
+  border-radius: var(--r) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: box-shadow .18s ease, transform .13s ease !important;
+  min-height: 110px !important;
+}
+.bslib-value-box:hover {
+  box-shadow: var(--shadow-md) !important;
+  transform: translateY(-2px);
+}
+.bslib-value-box,
+.bslib-value-box .value-box-value,
+.bslib-value-box .value-box-title,
+.bslib-value-box p {
+  color: #fff !important;
+}
+.bslib-value-box .value-box-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700 !important;
+  font-size: 1.55rem !important;
+  line-height: 1.15;
+}
+.bslib-value-box .value-box-title {
+  font-size: .67rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  opacity: .88;
+}
+
+/* ── Panel KPI numérico grande ───────────────────────────────── */
+.kpi-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 12px 8px;
+  height: 100%;
+}
+.kpi-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: var(--r-sm);
+  transition: background .15s ease;
+}
+.kpi-item:hover { background: var(--gray-light); }
+.kpi-num {
+  font-size: 2.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--navy);
+  letter-spacing: -.02em;
+}
+.kpi-num.v { color: var(--green); }
+.kpi-num.a { color: var(--amber); }
+.kpi-num.r { color: var(--red);   }
+.kpi-num.p { color: #7C3AED;      }
+.kpi-lbl {
+  font-size: .61rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #94A3B8;
+  margin-top: 3px;
+}
+.kpi-sep {
+  width: 55%;
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 0 auto;
+}
+
+/* ── Badges de estado ─────────────────────────────────────────── */
+.bdg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font-size: .69rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  transition: filter .15s ease;
+}
+.bdg:hover { filter: brightness(.95); }
+.bdg-ok  { background: var(--green-light); color: #15803D; border: 1px solid var(--green-mid); }
+.bdg-war { background: var(--amber-light); color: #B45309; border: 1px solid var(--amber-mid); }
+.bdg-bad { background: var(--red-light);   color: #B91C1C; border: 1px solid var(--red-mid);   }
+
+/* Semáforo texto inline */
+.ok  { color: var(--green); font-weight: 600; }
+.war { color: var(--amber); font-weight: 600; }
+.bad { color: var(--red);   font-weight: 600; }
+
+/* ── Tabla interpretación técnica ─────────────────────────────── */
+.tbl-interp-wrap {
+  overflow-x: auto;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+.tbl-interp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .79rem;
+}
+.tbl-interp thead tr { background: var(--navy); }
+.tbl-interp thead th {
+  color: #fff;
+  font-weight: 600;
+  font-size: .71rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 10px 14px;
+  white-space: nowrap;
+  border: none;
+  vertical-align: middle;
+}
+.tbl-interp thead th:first-child { border-radius: calc(var(--r) - 1px) 0 0 0; }
+.tbl-interp thead th:last-child  { border-radius: 0 calc(var(--r) - 1px) 0 0; }
+
+/* Filas color-codificadas por estado */
+.tbl-interp .irow-ok {
+  background: linear-gradient(90deg,rgba(22,163,74,.09) 0%,rgba(22,163,74,.02) 8%,transparent 16%);
+  border-left: 3px solid var(--green);
+}
+.tbl-interp .irow-war {
+  background: linear-gradient(90deg,rgba(217,119,6,.09) 0%,rgba(217,119,6,.02) 8%,transparent 16%);
+  border-left: 3px solid var(--amber);
+}
+.tbl-interp .irow-bad {
+  background: linear-gradient(90deg,rgba(220,38,38,.09) 0%,rgba(220,38,38,.02) 8%,transparent 16%);
+  border-left: 3px solid var(--red);
+}
+.tbl-interp tbody tr + tr { border-top: 1px solid var(--border); }
+.tbl-interp tbody tr:hover { filter: brightness(.97); transition: filter .1s; }
+.tbl-interp tbody td { padding: 10px 14px; vertical-align: top; line-height: 1.55; }
+
+/* Columnas de la tabla */
+.col-ind  {
+  font-weight: 600;
+  color: var(--navy);
+  min-width: 160px;
+  font-size: .81rem;
+}
+.col-val  {
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: .92rem;
+  color: var(--text);
+  white-space: nowrap;
+  min-width: 100px;
+}
+.col-meta {
+  text-align: center;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-size: .76rem;
+  min-width: 90px;
+}
+.col-estado { text-align: center; width: 100px; }
+.col-rec {
+  color: #374151;
+  font-size: .77rem;
+  line-height: 1.6;
+  min-width: 220px;
+  max-width: 340px;
+}
+
+/* ── DataTables (DT) ──────────────────────────────────────────── */
+table.dataTable thead th {
+  background-color: var(--navy) !important;
+  color: #fff !important;
+  font-size: .77rem !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--navy-dark) !important;
+  padding: 9px 12px !important;
+}
+table.dataTable thead th:hover { background-color: var(--navy-dark) !important; }
+table.dataTable tbody tr:hover { background: var(--navy-light) !important; }
+table.dataTable tfoot input,
+table.dataTable tfoot select {
+  font-size: .75rem !important;
+  border-radius: var(--r-sm) !important;
+  border: 1px solid var(--border) !important;
+  padding: 3px 6px !important;
+}
+
+/* ── Tabla renderTable (dinámica) ─────────────────────────────── */
+.tbl-din { font-size: .8rem; width: 100%; }
+.tbl-din thead th {
+  background: var(--navy) !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 8px 12px !important;
+  white-space: nowrap;
+  border: none !important;
+}
+.tbl-din tbody td {
+  padding: 7px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.tbl-din tbody tr:nth-child(even) { background: var(--gray-mid); }
+.tbl-din tbody tr:hover { background: var(--navy-light) !important; }
+
+/* ── Gráficos ─────────────────────────────────────────────────── */
+.shiny-plot-output { background: #fff; border-radius: 6px; }
+
+/* ── Cabecera de sección ──────────────────────────────────────── */
+.sec-hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--navy);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--blue);
+  margin-bottom: 14px;
+}
+.sec-hdr-bar {
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background: var(--blue);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────── */
+.flt-ttl {
+  font-size: .61rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: #94A3B8;
+  padding: .65rem 0 .2rem;
+}
+.semaf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .79rem;
+  margin: 3px 0;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  transition: background .12s ease;
+}
+.semaf-row:hover { background: var(--gray-mid); }
+.semaf-lbl { color: var(--text-muted); font-size: .76rem; }
+
+/* ── Lista interpretativa ─────────────────────────────────────── */
+.interp-list {
+  font-size: .86rem;
+  line-height: 1.95;
+  padding-left: 1.1rem;
+  margin: 0;
+}
+.interp-list li { margin-bottom: 2px; }
+
+/* ── Accesibilidad ────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+[title] { cursor: help; }
+
+/* ── Utilidades ───────────────────────────────────────────────── */
+.text-navy   { color: var(--navy)  !important; }
+.text-green  { color: var(--green) !important; }
+.text-amber  { color: var(--amber) !important; }
+.text-red    { color: var(--red)   !important; }
+.text-muted  { color: var(--text-muted) !important; }
+.fw-700      { font-weight: 700 !important; }
+.fs-sm       { font-size: .8rem !important; }
+.rounded     { border-radius: var(--r) !important; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .kpi-num     { font-size: 1.8rem; }
+  .tbl-interp  { font-size: .72rem; }
+  .tbl-interp thead th { padding: 6px 8px; }
+  .tbl-interp tbody td { padding: 7px 8px; }
+  .col-rec     { max-width: 200px; }
+  .bslib-value-box .value-box-value { font-size: 1.3rem !important; }
+}
